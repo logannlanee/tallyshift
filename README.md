@@ -19,9 +19,11 @@ Open the nested project directly. The root `TallyShift.xcworkspace` currently re
 
 ## Development and learning
 
+**Production development is paused. No learning issue is active.** Readiness and mentoring expectations are recorded in [LEARNING_READINESS.md](LEARNING_READINESS.md); Echo manages the formal curriculum. Keep at most one active learning issue across TallyShift and BudgetTracker. #11 is prerequisite-dependent, not the immediate next exercise.
+
 - Resume from the [TallyShift checkpoint](DEVELOPMENT_CHECKPOINT.md).
 - Use [AGENTS.md](AGENTS.md) for the mentoring workflow and architecture guidance.
-- Base native changes and pull requests on `app_dev`. Keep one TallyShift development issue active at a time.
+- Base native changes and pull requests on `app_dev`. Keep at most one learning issue active across both repositories; activate none without explicit selection.
 - The [iOS playbook](Design%3ADevelopment%20Playbook.txt) records native scope and future work.
 
 ## Web app

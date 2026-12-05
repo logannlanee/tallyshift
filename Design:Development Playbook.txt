@@ -1,4 +1,6 @@
-# TallyShift iOS Design + Development Playbook (Single Source of Truth)
+# TallyShift iOS Design + Development Playbook (Product Scope)
+
+> December 5, 2026 development policy: production implementation remains paused. Echo's formal learning curriculum and readiness assessments take precedence over the historical shipment schedules and immediate-next-actions below. No learning issue is active; allow at most one across TallyShift and BudgetTracker after explicit selection. See DEVELOPMENT_CHECKPOINT.md and LEARNING_READINESS.md. Preserve this playbook as product scope/history, not as the educational progression or authorization to start work.
 
 **Audience:** Chris + Logan  
 **Primary goal:** Ship an iOS-first v1 that matches the website promises **without** overbuilding.  
