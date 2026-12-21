@@ -8,6 +8,7 @@ import HeaderBar from '../ui/HeaderBar'
 import TabBar from '../ui/TabBar'
 import SettingsModal from '../ui/SettingsModal'
 import UpgradeModal from '../ui/UpgradeModal'
+import { UPGRADES_ENABLED } from '../lib/upgrades'
 
 export function UpgradeButton() {
   const { user } = useUser()
@@ -834,8 +835,9 @@ export default function Profile() {
               <button
                 onClick={() => setShowUpgradeModal(true)}
                 className="btn btn-primary"
+                disabled={!UPGRADES_ENABLED}
               >
-                Upgrade Now
+                {UPGRADES_ENABLED ? 'Upgrade Now' : 'Upgrades unavailable'}
               </button>
             </>
           )}
