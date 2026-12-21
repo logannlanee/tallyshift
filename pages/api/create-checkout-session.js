@@ -1,6 +1,7 @@
 // pages/api/create-checkout-session.js
 import Stripe from 'stripe'
 import { createClient } from '@supabase/supabase-js'
+import { UPGRADES_ENABLED } from '../../lib/upgrades'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
 const supabase = createClient(
@@ -10,6 +11,8 @@ const supabase = createClient(
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end('Method Not Allowed')
+  if (!UPGRADES_ENABLED)
+    return res.status(403).json({ error: 'Upgrades are unavailable.' })
 
   try {
     const { userId, priceId, isLifetime } = req.body

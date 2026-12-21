@@ -1,6 +1,7 @@
 // ui/UpgradeModal.jsx
 import React, { useState, useRef, useEffect } from 'react'
 import { useUser } from '../lib/useUser'
+import { UPGRADES_ENABLED } from '../lib/upgrades'
 
 // --- Tooltip Component ---
 function Tooltip({ text }) {
@@ -88,6 +89,7 @@ export default function UpgradeModal({ onClose }) {
   const FOUNDER_PRICE_ID = 'price_1SHoZqQaqUr5y4XCDPBf5kIR'
 
   const handleUpgrade = async (priceId, isLifetime) => {
+    if (!UPGRADES_ENABLED) return
     if (!user) return alert('Please sign in first.')
     try {
       setLoading(true) // ✅ show loading popup
@@ -191,7 +193,14 @@ export default function UpgradeModal({ onClose }) {
             Unlock Pro Features
           </h2>
           <p style={{ fontSize: 14, color: '#666', marginTop: 6 }}>
-            Start your <strong>7-day free trial</strong> today — cancel anytime.
+            {UPGRADES_ENABLED ? (
+              <>
+                Start your <strong>7-day free trial</strong> today — cancel
+                anytime.
+              </>
+            ) : (
+              'New upgrades are currently unavailable.'
+            )}
           </p>
         </div>
 
@@ -303,7 +312,9 @@ export default function UpgradeModal({ onClose }) {
             {/* Footer button */}
             <button
               onClick={() => handleUpgrade(MONTHLY_PRICE_ID, false)}
+              disabled={!UPGRADES_ENABLED}
               style={{
+                opacity: UPGRADES_ENABLED ? 1 : 0.5,
                 background: '#2764c7',
                 color: 'white',
                 border: 'none',
@@ -311,12 +322,12 @@ export default function UpgradeModal({ onClose }) {
                 padding: '10px 22px',
                 fontSize: 14,
                 fontWeight: 600,
-                cursor: 'pointer',
+                cursor: UPGRADES_ENABLED ? 'pointer' : 'not-allowed',
                 marginTop: 20,
                 boxShadow: '0 3px 8px rgba(0,0,0,0.1)',
               }}
             >
-              Start Free Trial
+              {UPGRADES_ENABLED ? 'Start Free Trial' : 'Unavailable'}
             </button>
           </div>
 
@@ -385,7 +396,9 @@ export default function UpgradeModal({ onClose }) {
 
             <button
               onClick={() => handleUpgrade(FOUNDER_PRICE_ID, true)}
+              disabled={!UPGRADES_ENABLED}
               style={{
+                opacity: UPGRADES_ENABLED ? 1 : 0.5,
                 background: '#ffb800',
                 color: '#663d00',
                 border: 'none',
@@ -393,12 +406,12 @@ export default function UpgradeModal({ onClose }) {
                 padding: '10px 22px',
                 fontSize: 14,
                 fontWeight: 600,
-                cursor: 'pointer',
+                cursor: UPGRADES_ENABLED ? 'pointer' : 'not-allowed',
                 marginTop: 20,
                 boxShadow: '0 3px 8px rgba(0,0,0,0.1)',
               }}
             >
-              Get Lifetime Access
+              {UPGRADES_ENABLED ? 'Get Lifetime Access' : 'Unavailable'}
             </button>
           </div>
         </div>
